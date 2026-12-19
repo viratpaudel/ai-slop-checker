@@ -1,0 +1,29 @@
+:root[data-theme="dark"] {
+  --bg: #10100f;
+  --ink: #f3f1eb;
+  --muted: #aaa9a0;
+  --line: #2b2b28;
+  --card: #1d1d1a;
+  --red: #ff684b;
+  --green: #4dc787;
+  color-scheme: dark;
+}
+
+.header-tools { display:flex; align-items:center; gap:12px; }
+.theme-toggle { padding:6px 11px; font-size:11px; }
+.brand { animation:brand-glow 3.2s ease-in-out infinite; }
+
+@keyframes brand-glow {
+  0%, 100% { color:var(--ink); text-shadow:0 0 0 transparent; }
+  50% { color:var(--red); text-shadow:0 0 8px color-mix(in srgb,var(--red) 55%,transparent), 0 0 22px color-mix(in srgb,var(--red) 30%,transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand { animation:none; }
+}
+
+@media (max-width: 650px) {
+  .header-tools { gap:8px; }
+  .theme-toggle { padding:5px 9px; }
+}
+
